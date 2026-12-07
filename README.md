@@ -63,6 +63,33 @@ Trained and evaluated 8 different machine learning models:
 
 **Testing**: Single predictions tested on test samples with accurate results
 
+### Model Saving & Deployment
+
+The trained Random Forest model and scaler are saved using `pickle` for future use:
+- `model/rf_classifier.pkl` - Saved Random Forest Classifier model
+- `model/scaler.pkl` - Saved StandardScaler for feature normalization
+
+### Prediction Function
+
+A prediction function is provided to make predictions on new patient data:
+
+```python
+def predict(model, scaler, male, age, currentSmoker, cigsPerDay, BPMeds, 
+            prevalentStroke, prevalentHyp, diabetes, totChol, sysBP, 
+            diaBP, BMI, heartRate, glucose):
+    # Encodes categorical variables and scales features
+    # Returns prediction (0 = No Heart Disease, 1 = Heart Disease)
+```
+
+**Example Usage**:
+```python
+result = predict(rf_classifier, scaler, 
+                 male="female", age=56, currentSmoker="yes", 
+                 cigsPerDay=3, BPMeds="no", prevalentStroke="no", 
+                 prevalentHyp="yes", diabetes="no", totChol=285, 
+                 sysBP=145, diaBP=100, BMI=30.14, heartRate=80, glucose=86)
+```
+
 ## Getting Started
 
 ### Prerequisites
@@ -104,8 +131,10 @@ jupyter notebook heart-disease-prediction-system.ipynb
 heart-disease-prediction-system/
 ├── dataset/
 │   └── data.csv                    # Raw dataset
+├── model/
+│   ├── rf_classifier.pkl           # Saved Random Forest model
+│   └── scaler.pkl                  # Saved StandardScaler
 ├── heart-disease-prediction-system.ipynb  # Jupyter notebook with analysis
-├── Project Requirement Document.docx     # Project requirements
 └── README.md                       # This file
 ```
 
