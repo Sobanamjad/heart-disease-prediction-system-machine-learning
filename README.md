@@ -112,9 +112,22 @@ git clone https://github.com/Sobanamjad/heart-disease-prediction-system-machine-
 cd heart-disease-prediction-system
 ```
 
-3. Install required dependencies:
+3. Create and activate virtual environment (recommended):
+```bash
+python -m venv venv
+source venv/bin/activate  # On Mac/Linux
+# or
+venv\Scripts\activate  # On Windows
+```
+
+4. Install required dependencies:
 ```bash
 pip install pandas scikit-learn xgboost jupyter
+```
+
+5. (Optional) Save dependencies to requirements.txt:
+```bash
+pip freeze > requirements.txt
 ```
 
 ### Usage
@@ -135,6 +148,8 @@ heart-disease-prediction-system/
 │   ├── rf_classifier.pkl           # Saved Random Forest model
 │   └── scaler.pkl                  # Saved StandardScaler
 ├── heart-disease-prediction-system.ipynb  # Jupyter notebook with analysis
+├── venv/                           # Virtual environment (not committed)
+├── .gitignore                      # Git ignore file
 └── README.md                       # This file
 ```
 
