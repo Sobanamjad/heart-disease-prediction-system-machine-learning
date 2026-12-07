@@ -25,6 +25,22 @@ The following preprocessing steps are performed:
    - Numeric columns (`cigsPerDay`, `BPMeds`, `totChol`, `BMI`, `heartRate`, `glucose`) are filled with the median value
 3. **Handle class imbalance**: The target variable `TenYearCHD` has imbalanced classes (3596 vs 644). Upsampling is performed on the minority class using `sklearn.utils.resample` to create a balanced dataset with equal samples for both classes
 
+## Model Training
+
+### Feature Engineering
+- Split data into training and test sets (80-20 split)
+- Scale features using `StandardScaler` for better model performance
+
+### Model
+- **Random Forest Classifier** is used for prediction
+- Trained on the balanced dataset with scaled features
+
+### Model Performance
+- **Accuracy**: 97.15%
+- **Precision**: 0.95 (class 0), 0.99 (class 1)
+- **Recall**: 0.99 (class 0), 0.95 (class 1)
+- **F1-Score**: 0.97 for both classes
+
 ## Getting Started
 
 ### Prerequisites
