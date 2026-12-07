@@ -83,12 +83,44 @@ def predict(model, scaler, male, age, currentSmoker, cigsPerDay, BPMeds,
 
 **Example Usage**:
 ```python
-result = predict(rf_classifier, scaler, 
-                 male="female", age=56, currentSmoker="yes", 
-                 cigsPerDay=3, BPMeds="no", prevalentStroke="no", 
-                 prevalentHyp="yes", diabetes="no", totChol=285, 
+result = predict(rf_classifier, scaler,
+                 male="female", age=56, currentSmoker="yes",
+                 cigsPerDay=3, BPMeds="no", prevalentStroke="no",
+                 prevalentHyp="yes", diabetes="no", totChol=285,
                  sysBP=145, diaBP=100, BMI=30.14, heartRate=80, glucose=86)
 ```
+
+## Web Application
+
+A Flask-based web application is provided for easy predictions through a user-friendly interface.
+
+### Features
+- Interactive web form for entering patient data
+- Real-time prediction using the trained Random Forest model
+- Bootstrap-styled responsive design
+- Immediate feedback on heart disease risk
+
+### Running the Web App
+
+1. Ensure Flask is installed:
+```bash
+pip install flask
+```
+
+2. Run the Flask application:
+```bash
+python app.py
+```
+
+3. Open your browser and navigate to:
+```
+http://127.0.0.1:5000
+```
+
+### Web App Structure
+- `app.py` - Flask application with prediction endpoint
+- `templates/index.html` - HTML form with Bootstrap styling
+- Uses saved model (`model/rf_classifier.pkl`) and scaler (`model/scaler.pkl`)
 
 ## Getting Started
 
@@ -98,6 +130,7 @@ result = predict(rf_classifier, scaler,
 - pandas
 - scikit-learn
 - xgboost
+- Flask
 - Jupyter Notebook
 
 ### Installation
@@ -122,7 +155,7 @@ venv\Scripts\activate  # On Windows
 
 4. Install required dependencies:
 ```bash
-pip install pandas scikit-learn xgboost jupyter
+pip install pandas scikit-learn xgboost flask jupyter
 ```
 
 5. (Optional) Save dependencies to requirements.txt:
@@ -132,11 +165,21 @@ pip freeze > requirements.txt
 
 ### Usage
 
+**Option 1: Jupyter Notebook**
 Open the Jupyter notebook to explore and run the analysis:
 
 ```bash
 jupyter notebook heart-disease-prediction-system.ipynb
 ```
+
+**Option 2: Web Application**
+Run the Flask web application for interactive predictions:
+
+```bash
+python app.py
+```
+
+Then open `http://127.0.0.1:5000` in your browser.
 
 ## Project Structure
 
@@ -147,7 +190,11 @@ heart-disease-prediction-system/
 ├── model/
 │   ├── rf_classifier.pkl           # Saved Random Forest model
 │   └── scaler.pkl                  # Saved StandardScaler
+├── templates/
+│   └── index.html                  # Web application form
 ├── heart-disease-prediction-system.ipynb  # Jupyter notebook with analysis
+├── app.py                          # Flask web application
+├── requirements.txt                # Python dependencies
 ├── venv/                           # Virtual environment (not committed)
 ├── .gitignore                      # Git ignore file
 └── README.md                       # This file
