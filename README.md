@@ -35,11 +35,33 @@ The following preprocessing steps are performed:
 - **Random Forest Classifier** is used for prediction
 - Trained on the balanced dataset with scaled features
 
-### Model Performance
+### Model Comparison
+
+Trained and evaluated 8 different machine learning models:
+
+| Model | Accuracy | Best For |
+|-------|----------|----------|
+| Random Forest | 97.15% | Overall performance |
+| Decision Tree | 92.15% | Interpretability |
+| XGBoost | 90.62% | Gradient boosting |
+| KNeighbors | 78.74% | Simple nearest neighbor |
+| SVC | 68.31% | Support vector margin |
+| Gradient Boosting | 72.97% | Sequential boosting |
+| Logistic Regression | 65.88% | Linear relationships |
+| AdaBoost | 65.18% | Adaptive boosting |
+| Gaussian Naive Bayes | 58.30% | Probabilistic approach |
+
+### Best Model - Random Forest
+
+**Selected Model**: Random Forest Classifier achieved the highest accuracy (97.15%)
+
+**Performance Metrics**:
 - **Accuracy**: 97.15%
 - **Precision**: 0.95 (class 0), 0.99 (class 1)
 - **Recall**: 0.99 (class 0), 0.95 (class 1)
 - **F1-Score**: 0.97 for both classes
+
+**Testing**: Single predictions tested on test samples with accurate results
 
 ## Getting Started
 
@@ -48,6 +70,7 @@ The following preprocessing steps are performed:
 - Python 3.x
 - pandas
 - scikit-learn
+- xgboost
 - Jupyter Notebook
 
 ### Installation
@@ -64,7 +87,7 @@ cd heart-disease-prediction-system
 
 3. Install required dependencies:
 ```bash
-pip install pandas scikit-learn jupyter
+pip install pandas scikit-learn xgboost jupyter
 ```
 
 ### Usage
